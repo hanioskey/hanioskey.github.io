@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426"><title>HANIOS • GET KEY</title>
+<style>
+:root{color-scheme:dark;--blue:#42b8ff;--muted:#9bb4ce}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px 15px;display:grid;place-items:center;color:#f4f9ff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 10% 5%,#0876bd55,transparent 38%),radial-gradient(ellipse at 90% 90%,#0759a044,transparent 35%),linear-gradient(145deg,#040b16,#081a30 55%,#050e1d)}
+.wrap{width:min(100%,470px)}.panel{padding:22px;border:1px solid #7dc3ff40;border-radius:27px;background:linear-gradient(145deg,#123052c9,#051324e8);box-shadow:0 24px 80px #0009,inset 0 1px #ffffff18;backdrop-filter:blur(22px)}
+.top{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:1.5px}.logo{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#258de044;border:1px solid #69c1ff70;color:#bce8ff;font-size:22px}.demo,.pill{font-size:10px;font-weight:850;letter-spacing:1px;padding:7px 10px;border-radius:30px}.demo{color:#8de8c7;border:1px solid #55e2ae55;background:#1da8771f}
+.hero{text-align:center;padding:29px 5px 23px}.eyebrow{font-size:10px;letter-spacing:2.5px;color:#78caff;font-weight:850}h1{font-size:42px;line-height:1;margin:9px 0}h1 span{color:var(--blue);text-shadow:0 0 25px #35abff70}.hero p{margin:0;color:var(--muted);font-size:13px}
+.card{padding:17px;border:1px solid #6fb eff36;border:1px solid #6fbfff36;border-radius:20px;background:#07172ab0}.head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:15px}.head strong{font-size:13px;letter-spacing:.5px}.pill{color:#8de8c7;background:#2bbe8b20;border:1px solid #49dba744}
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.option{cursor:pointer;color:#f4f9ff;border:1px solid #75a4cf38;border-radius:15px;padding:13px 4px 10px;background:#112a44b0;font:inherit;transition:.18s}.option[aria-pressed=true]{border-color:#45baff;background:linear-gradient(145deg,#1677c660,#0c345bb8);box-shadow:0 0 0 1px #45baff30,0 0 20px #2499ff28}.days{display:block;font-size:21px;font-weight:900}.name{display:block;margin-top:4px;font-size:10px;color:#9db9d5;font-weight:750}.check{display:block;height:15px;margin-top:8px;color:#73d0ff;font-size:10px}
+.cta{width:100%;margin-top:16px;border:0;border-radius:14px;padding:15px;color:white;cursor:pointer;font-size:13px;font-weight:900;letter-spacing:1px;background:linear-gradient(100deg,#087fe0,#20b4ff);box-shadow:0 9px 26px #0085ff40}
+.result{display:none;margin-top:14px;padding:14px;border-radius:15px;border:1px solid #55beff45;background:#0c2b48bb}.result.show{display:block}.result-label{color:#8db5d7;font-size:10px;font-weight:850;letter-spacing:1px}.keyline{display:flex;align-items:center;gap:8px;margin-top:9px}.key{flex:1;overflow-wrap:anywhere;color:#c8edff;font-size:13px;font-weight:850}.copy{border:1px solid #5fbeff55;color:#c9edff;background:#2082cf30;border-radius:10px;padding:9px;font-weight:800;cursor:pointer}.hint{margin:9px 0 0;color:#8da9c4;font-size:11px;line-height:1.5}
+.info{margin-top:14px}.info-title{font-size:12px;font-weight:900;letter-spacing:1px;margin-bottom:12px}.info-title span{color:#69c8ff}.info ul{list-style:none;padding:0;margin:0;display:grid;gap:11px}.info li{display:flex;gap:10px;color:#b6c9dc;font-size:12px;line-height:1.55}.dot{flex:none;width:6px;height:6px;margin-top:6px;border-radius:50%;background:#49baff;box-shadow:0 0 10px #299fff}.footer{text-align:center;color:#6f8ba8;font-size:10px;letter-spacing:1px;margin-top:18px}.footer b{color:#9bbbd8}
+@media(max-width:370px){.panel{padding:16px}.card{padding:14px}.days{font-size:19px}}
+</style>
+</head>
+<body><main class="wrap"><section class="panel">
+<header class="top"><div class="brand"><div class="logo">✦</div>HANIOS</div><span class="demo">DEMO VERSION</span></header>
+<section class="hero"><div class="eyebrow">LICENSE ACCESS SYSTEM</div><h1>GET <span>KEY</span></h1><p>Vượt Link Để Lấy Key Nha Cu</p></section>
+<section class="card">
+<div class="head"><strong>CHỌN THỜI HẠN KEY</strong><span class="pill">✦ FREE ACCESS</span></div>
+<div class="options" role="group" aria-label="Chọn thời hạn key">
+<button class="option" data-duration="1D" aria-pressed="true"><span class="days">1D</span><span class="name">FREE 1 NGÀY</span><span class="check">✓ ĐÃ CHỌN</span></button>
+<button class="option" data-duration="3D" aria-pressed="false"><span class="days">3D</span><span class="name">FREE 3 NGÀY</span><span class="check"></span></button>
+<button class="option" data-duration="7D" aria-pressed="false"><span class="days">7D</span><span class="name">FREE 7 NGÀY</span><span class="check"></span></button>
+</div>
+<button class="cta" id="get">NHẬN KEY NGAY</button>
+<div class="result" id="result" aria-live="polite"><div class="result-label">KEY DEMO • <span id="duration">FREE 1D</span></div><div class="keyline"><span class="key" id="key">HANIOS-FREE-DEMO-1D</span><button class="copy" id="copy">SAO CHÉP</button></div><p class="hint">Đây là key minh họa để kiểm tra giao diện. Key này không kích hoạt được ứng dụng và chưa được lưu trên máy chủ.</p></div>
+</section>
+<section class="card info"><div class="info-title"><span>ⓘ</span> THÔNG TIN QUAN TRỌNG</div><ul>
+<li><i class="dot"></i><span>Nếu Vượt Link Xong Nhập Key Báo Sai Nhắn Ad Để Lấy</span></li>
+<li><i class="dot"></i><span>Thời Gian Key Sẽ Bắt Đầu Tính Khi Bạn Nhập Key Vào Menu</span></li>
+<li><i class="dot"></i><span>Key Sẽ Áp Dụng Cho Tất Cả Menu Crack By LeHan.</span></li>
+</ul></section>
+<footer class="footer">HANIOS <b>•</b> LICENSE SYSTEM <b>•</b> 2026</footer>
+</section></main>
+<script>
+(()=>{let selected="1D";const options=[...document.querySelectorAll(".option")],result=document.getElementById("result"),key=document.getElementById("key"),duration=document.getElementById("duration");
+options.forEach(btn=>btn.addEventListener("click",()=>{selected=btn.dataset.duration;options.forEach(o=>{const active=o===btn;o.setAttribute("aria-pressed",String(active));o.querySelector(".check").textContent=active?"✓ ĐÃ CHỌN":""});result.classList.remove("show")}));
+document.getElementById("get").addEventListener("click",()=>{key.textContent="HANIOS-FREE-DEMO-"+selected;duration.textContent="FREE "+selected;result.classList.add("show")});
+document.getElementById("copy").addEventListener("click",async()=>{const value=key.textContent;try{await navigator.clipboard.writeText(value);document.getElementById("copy").textContent="ĐÃ CHÉP";setTimeout(()=>document.getElementById("copy").textContent="SAO CHÉP",1400)}catch(e){const range=document.createRange();range.selectNodeContents(key);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);document.getElementById("copy").textContent="ĐÃ CHỌN"}});
+})();
+</script></body></html>
