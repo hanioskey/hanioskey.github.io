@@ -1,187 +1,256 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d14">
-<title>HANIOS — KEY CENTER</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070c16">
+<title>HANIOS | Premium Key Center</title>
 
 <style>
 :root{
   color-scheme:dark;
-  --bg:#090d14;
-  --panel:#101722;
-  --panel2:#0c131d;
-  --line:#253344;
-  --blue:#55baff;
-  --text:#e8edf4;
-  --muted:#8999aa;
-  --green:#70d6a2;
+  --blue:#42baff;
+  --cyan:#80e2ff;
+  --bg:#070c16;
+  --panel:#0d1728;
+  --line:#1d3650;
+  --muted:#8da3bd;
+  --white:#f2f8ff;
 }
 *{box-sizing:border-box}
 body{
   margin:0;
   min-height:100vh;
-  padding:28px 16px;
+  padding:28px 15px;
   display:flex;
-  justify-content:center;
   align-items:center;
+  justify-content:center;
+  color:var(--white);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   background:
-    linear-gradient(#ffffff05 1px,transparent 1px),
-    linear-gradient(90deg,#ffffff05 1px,transparent 1px),
+    radial-gradient(ellipse at 50% -15%,#087fc044,transparent 48%),
+    radial-gradient(ellipse at 100% 100%,#064b8830,transparent 40%),
     var(--bg);
-  background-size:32px 32px;
-  color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
 }
 button{font:inherit}
-.wrap{width:100%;max-width:440px}
-.panel{
-  border:1px solid var(--line);
-  background:var(--panel);
-  box-shadow:0 20px 60px #0008;
+.wrap{width:100%;max-width:470px}
+.shell{
+  position:relative;
+  overflow:hidden;
+  border:1px solid #28435f;
+  border-radius:23px;
+  background:linear-gradient(155deg,#101f34,#091321 65%,#0b1728);
+  box-shadow:0 30px 90px #0009,0 0 50px #087ac414;
 }
-.top{
-  padding:17px 19px;
+.shell:before{
+  content:"";
+  position:absolute;
+  top:0;left:12%;right:12%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#7bdcff,transparent);
+}
+.header{
   display:flex;
-  justify-content:space-between;
   align-items:center;
-  border-bottom:1px solid var(--line);
+  justify-content:space-between;
+  padding:19px 21px;
+  border-bottom:1px solid #ffffff0d;
 }
 .brand{
   display:flex;
   align-items:center;
   gap:11px;
-  font-size:17px;
-  font-weight:900;
-  letter-spacing:2px;
 }
 .logo{
-  width:34px;height:34px;
+  width:39px;height:39px;
   display:grid;place-items:center;
-  background:#17334b;
-  border:1px solid #315b7a;
-  color:var(--blue);
-  font-size:19px;
+  border-radius:12px;
+  border:1px solid #5bcaff70;
+  background:linear-gradient(145deg,#1b6e9b,#102b48);
+  color:white;
+  font-size:21px;
+  font-weight:950;
+  box-shadow:0 0 22px #26aaff28;
 }
-.status{
+.brand-name{
+  font-size:17px;
+  font-weight:950;
+  letter-spacing:2px;
+}
+.brand-sub{
+  display:block;
+  margin-top:3px;
+  color:#7894b1;
+  font-size:8px;
+  letter-spacing:2px;
+}
+.online{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:7px 10px;
+  border:1px solid #4dd9a333;
+  border-radius:30px;
+  background:#31c58b12;
+  color:#75e5b5;
   font-size:9px;
-  color:var(--green);
-  letter-spacing:1px;
-  font-weight:bold;
+  font-weight:850;
+  letter-spacing:.7px;
 }
-.status:before{
-  content:"";
-  display:inline-block;
+.online i{
   width:6px;height:6px;
-  margin-right:6px;
   border-radius:50%;
-  background:var(--green);
+  background:#65e6ad;
+  box-shadow:0 0 9px #65e6ad;
 }
 .hero{
-  padding:27px 20px 23px;
-  border-bottom:1px solid var(--line);
+  position:relative;
+  text-align:center;
+  padding:35px 20px 29px;
 }
-.tag{
-  color:var(--blue);
-  font-size:10px;
-  letter-spacing:2px;
-  font-weight:bold;
+.hero:after{
+  content:"";
+  position:absolute;
+  width:190px;height:100px;
+  left:50%;top:25px;
+  transform:translateX(-50%);
+  background:#168dff18;
+  filter:blur(50px);
+  pointer-events:none;
+}
+.eyebrow{
+  position:relative;
+  color:#75ceff;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:3px;
 }
 h1{
-  margin:10px 0 7px;
-  font-size:39px;
-  letter-spacing:-1.5px;
+  position:relative;
+  margin:13px 0 9px;
+  font-size:48px;
   line-height:1;
+  letter-spacing:-2px;
+  font-weight:1000;
 }
-h1 span{color:var(--blue)}
+h1 span{
+  color:var(--blue);
+  text-shadow:0 0 28px #36baff66;
+}
 .hero p{
+  position:relative;
   margin:0;
-  color:var(--muted);
+  color:#91a9c2;
   font-size:12px;
 }
-.section{padding:20px}
-.section-head{
+.hero-line{
+  width:42px;height:3px;
+  margin:20px auto 0;
+  border-radius:10px;
+  background:linear-gradient(90deg,#168dff,#8ce8ff);
+  box-shadow:0 0 14px #35baff80;
+}
+.content{padding:0 20px 20px}
+.section-heading{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  margin-bottom:14px;
+  margin-bottom:13px;
 }
-.section-head strong{
+.section-heading strong{
   font-size:11px;
   letter-spacing:1px;
 }
-.section-head small{
-  color:var(--muted);
-  font-size:10px;
+.section-heading small{
+  color:#7893ad;
+  font-size:9px;
 }
 .options{
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  border:1px solid var(--line);
+  gap:9px;
 }
 .option{
   position:relative;
-  padding:15px 5px 12px;
-  color:var(--text);
-  background:var(--panel2);
-  border:0;
-  border-right:1px solid var(--line);
+  min-width:0;
+  padding:15px 4px 13px;
+  overflow:hidden;
+  border:1px solid #29435e;
+  border-radius:13px;
+  background:linear-gradient(155deg,#14253a,#0c1828);
+  color:var(--white);
   cursor:pointer;
+  transition:.2s ease;
 }
-.option:last-child{border-right:0}
+.option:active{transform:scale(.97)}
 .option[aria-pressed="true"]{
-  background:#142a3d;
-  box-shadow:inset 0 -2px var(--blue);
+  border-color:#48bdff;
+  background:linear-gradient(155deg,#174c70,#10253c);
+  box-shadow:inset 0 0 22px #259eff18,0 0 17px #168dff20;
+}
+.option[aria-pressed="true"]:after{
+  content:"";
+  position:absolute;
+  top:0;left:20%;right:20%;
+  height:2px;
+  background:#71d8ff;
+  box-shadow:0 0 12px #55caff;
 }
 .days{
   display:block;
-  font-size:24px;
-  font-weight:900;
+  font-size:27px;
+  font-weight:950;
+  letter-spacing:-1px;
 }
 .name{
   display:block;
   margin-top:5px;
+  color:#9cb5ce;
   font-size:9px;
-  color:var(--muted);
+  font-weight:800;
 }
 .check{
   display:block;
   height:12px;
-  margin-top:9px;
+  margin-top:10px;
+  color:#7cdbff;
   font-size:9px;
-  color:var(--blue);
-  font-weight:bold;
+  font-weight:900;
 }
 .cta{
+  position:relative;
   width:100%;
-  margin-top:14px;
-  padding:15px;
-  border:1px solid #67c5ff;
-  background:var(--blue);
-  color:#06111b;
+  margin-top:16px;
+  padding:16px;
+  overflow:hidden;
+  border:1px solid #8be2ff;
+  border-radius:12px;
+  background:linear-gradient(100deg,#087fd0,#25b8f5);
+  color:#041421;
   font-size:12px;
-  font-weight:900;
-  letter-spacing:1.2px;
+  font-weight:950;
+  letter-spacing:1.3px;
   cursor:pointer;
-  transition:.15s;
+  box-shadow:0 9px 28px #008cff35,inset 0 1px #ffffff65;
+  transition:.2s;
 }
-.cta:active{transform:scale(.99)}
-.cta:disabled{opacity:.55;cursor:wait}
+.cta:active{transform:scale(.985)}
+.cta:disabled{opacity:.6;cursor:wait}
 .result{
   display:none;
   margin-top:15px;
-  padding:14px;
-  background:#0a1823;
-  border:1px solid #31516a;
+  padding:15px;
+  border:1px solid #34749a;
+  border-radius:13px;
+  background:linear-gradient(140deg,#102b42,#0b1b2c);
 }
 .result.show{display:block}
 .result-label{
-  color:var(--muted);
+  color:#88a8c5;
   font-size:9px;
+  font-weight:900;
   letter-spacing:1.2px;
-  font-weight:bold;
 }
 .keyline{
   display:flex;
@@ -190,116 +259,138 @@ h1 span{color:var(--blue)}
   margin-top:12px;
 }
 .key{
-  min-width:0;
   flex:1;
+  min-width:0;
   overflow-wrap:anywhere;
-  color:#9cdbff;
+  color:#a8e5ff;
   font-size:13px;
-  font-weight:bold;
+  font-weight:900;
 }
 .copy{
-  padding:9px 10px;
-  border:1px solid #41627b;
-  background:#142b3d;
-  color:#c9eaff;
+  flex:none;
+  padding:10px;
+  border:1px solid #4384a8;
+  border-radius:9px;
+  background:#153650;
+  color:#c9efff;
   font-size:9px;
-  font-weight:bold;
+  font-weight:900;
   cursor:pointer;
 }
 .hint{
-  color:var(--muted);
+  margin:11px 0 0;
+  color:#91a9bd;
   font-size:10px;
   line-height:1.6;
-  margin:11px 0 0;
 }
 .error{
   display:none;
-  margin-top:12px;
-  padding:11px;
-  border-left:3px solid #ed6969;
-  background:#301b20;
-  color:#ffb5b5;
+  margin-top:13px;
+  padding:12px;
+  border:1px solid #b84e5966;
+  border-radius:10px;
+  background:#69222a26;
+  color:#ffb4bb;
   font-size:11px;
   line-height:1.5;
 }
 .error.show{display:block}
-.divider{height:1px;background:var(--line)}
-.info{padding:18px 20px}
-.info-title{
-  font-size:11px;
-  font-weight:bold;
-  letter-spacing:1px;
-  margin-bottom:15px;
+.info{
+  margin:0 20px 19px;
+  padding:16px;
+  border:1px solid #233d58;
+  border-radius:13px;
+  background:#091625;
 }
-.info-title span{color:var(--blue)}
+.info-title{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-bottom:12px;
+  font-size:11px;
+  font-weight:950;
+  letter-spacing:.8px;
+}
+.info-icon{
+  width:24px;height:24px;
+  display:grid;place-items:center;
+  border-radius:7px;
+  background:#17466a;
+  color:#8cddff;
+}
 .info ul{
   list-style:none;
-  margin:0;padding:0;
+  padding:0;margin:0;
 }
 .info li{
   display:flex;
   gap:10px;
   padding:10px 0;
   border-top:1px solid #ffffff0b;
-  color:#aab8c6;
+  color:#afc1d3;
   font-size:11px;
   line-height:1.55;
 }
 .info li:first-child{border-top:0}
-.number{
+.info li b{
   flex:none;
-  color:var(--blue);
+  color:#58c6ff;
   font-size:10px;
-  font-weight:bold;
 }
 .footer{
   display:flex;
   justify-content:space-between;
   gap:10px;
-  padding:13px 19px;
-  border-top:1px solid var(--line);
-  color:#718397;
+  padding:14px 20px;
+  border-top:1px solid #ffffff10;
+  color:#718ba5;
   font-size:9px;
-  letter-spacing:.7px;
+  letter-spacing:.6px;
 }
-@media(max-width:360px){
+@media(max-width:370px){
   body{padding:15px 10px}
-  .hero{padding:23px 16px}
-  .section,.info{padding:16px}
-  h1{font-size:35px}
+  .content{padding:0 15px 16px}
+  .info{margin:0 15px 15px}
+  .header{padding:15px}
+  h1{font-size:43px}
+  .days{font-size:23px}
 }
 </style>
 </head>
 
 <body>
 <main class="wrap">
-<div class="panel">
+<div class="shell">
 
-<header class="top">
+<header class="header">
   <div class="brand">
     <div class="logo">H</div>
-    HANIOS
+    <div>
+      <div class="brand-name">HANIOS</div>
+      <span class="brand-sub">OFFICIAL KEY CENTER</span>
+    </div>
   </div>
-  <div class="status">SYSTEM ONLINE</div>
+  <div class="online"><i></i> SYSTEM ONLINE</div>
 </header>
 
 <section class="hero">
-  <div class="tag">LICENSE DISTRIBUTION / 2026</div>
-  <h1>GET <span>KEY.</span></h1>
+  <div class="eyebrow">WELCOME TO HANIOS</div>
+  <h1>GET <span>KEY</span></h1>
   <p>Vượt Link Để Lấy Key Nha Cu</p>
+  <div class="hero-line"></div>
 </section>
 
-<section class="section">
-  <div class="section-head">
-    <strong>01 / CHỌN THỜI HẠN</strong>
-    <small>FREE ACCESS</small>
+<section class="content">
+  <div class="section-heading">
+    <strong>CHỌN THỜI HẠN KEY</strong>
+    <small>FREE LICENSE</small>
   </div>
 
   <div class="options" role="group" aria-label="Chọn thời hạn key">
     <button class="option" data-duration="1" aria-pressed="true">
       <span class="days">1D</span>
       <span class="name">FREE 1 NGÀY</span>
-      <span class="check">✓ SELECTED</span>
+      <span class="check">✓ ĐÃ CHỌN</span>
     </button>
     <button class="option" data-duration="3" aria-pressed="false">
       <span class="days">3D</span>
@@ -313,33 +404,34 @@ h1 span{color:var(--blue)}
     </button>
   </div>
 
-  <button class="cta" id="get">GENERATE KEY →</button>
+  <button class="cta" id="get">NHẬN KEY NGAY &nbsp; →</button>
 
   <div class="error" id="error" role="alert"></div>
 
   <div class="result" id="result" aria-live="polite">
     <div class="result-label">
-      LICENSE GENERATED / <span id="duration">FREE 1D</span>
+      HANIOS LICENSE / <span id="duration">FREE 1D</span>
     </div>
     <div class="keyline">
       <span class="key" id="key"></span>
-      <button class="copy" id="copy">COPY KEY</button>
+      <button class="copy" id="copy">SAO CHÉP</button>
     </div>
     <p class="hint">
-      Key đã được lưu trên hệ thống HANIOS.
-      Sao chép và nhập key vào menu để kích hoạt.
+      Key đã được tạo và lưu trên hệ thống HANIOS.
+      Sao chép key và nhập vào menu để kích hoạt.
     </p>
   </div>
 </section>
 
-<div class="divider"></div>
-
 <section class="info">
-  <div class="info-title"><span>02 /</span> THÔNG TIN QUAN TRỌNG</div>
+  <div class="info-title">
+    <span class="info-icon">i</span>
+    THÔNG TIN QUAN TRỌNG
+  </div>
   <ul>
-    <li><span class="number">01</span><span>Nếu Vượt Link Xong Nhập Key Báo Sai Nhắn Ad Để Lấy</span></li>
-    <li><span class="number">02</span><span>Thời Gian Key Sẽ Bắt Đầu Tính Khi Bạn Nhập Key Vào Menu</span></li>
-    <li><span class="number">03</span><span>Key Sẽ Áp Dụng Cho Tất Cả Menu Crack By LeHan.</span></li>
+    <li><b>01</b><span>Nếu Vượt Link Xong Nhập Key Báo Sai Nhắn Ad Để Lấy</span></li>
+    <li><b>02</b><span>Thời Gian Key Sẽ Bắt Đầu Tính Khi Bạn Nhập Key Vào Menu</span></li>
+    <li><b>03</b><span>Key Sẽ Áp Dụng Cho Tất Cả Menu Crack By LeHan.</span></li>
   </ul>
 </section>
 
@@ -354,6 +446,7 @@ h1 span{color:var(--blue)}
 <script>
 (() => {
   const API_URL = "https://hanios.onrender.com/api/demo/create";
+
   let selected = 1;
 
   const options = [...document.querySelectorAll(".option")];
@@ -372,7 +465,7 @@ h1 span{color:var(--blue)}
         const active = option === button;
         option.setAttribute("aria-pressed", String(active));
         option.querySelector(".check").textContent =
-          active ? "✓ SELECTED" : "";
+          active ? "✓ ĐÃ CHỌN" : "";
       });
 
       result.classList.remove("show");
@@ -382,7 +475,7 @@ h1 span{color:var(--blue)}
 
   getButton.addEventListener("click", async () => {
     getButton.disabled = true;
-    getButton.textContent = "PROCESSING...";
+    getButton.textContent = "ĐANG TẠO KEY...";
     result.classList.remove("show");
     errorElement.classList.remove("show");
 
@@ -401,7 +494,7 @@ h1 span{color:var(--blue)}
 
       keyElement.textContent = data.key;
       durationElement.textContent = "FREE " + selected + "D";
-      copyButton.textContent = "COPY KEY";
+      copyButton.textContent = "SAO CHÉP";
       result.classList.add("show");
 
     } catch (error) {
@@ -410,7 +503,7 @@ h1 span{color:var(--blue)}
       errorElement.classList.add("show");
     } finally {
       getButton.disabled = false;
-      getButton.textContent = "GENERATE KEY →";
+      getButton.textContent = "NHẬN KEY NGAY  →";
     }
   });
 
@@ -420,8 +513,10 @@ h1 span{color:var(--blue)}
 
     try {
       await navigator.clipboard.writeText(value);
-      copyButton.textContent = "COPIED ✓";
-      setTimeout(() => copyButton.textContent = "COPY KEY", 1500);
+      copyButton.textContent = "ĐÃ CHÉP ✓";
+      setTimeout(() => {
+        copyButton.textContent = "SAO CHÉP";
+      }, 1500);
     } catch {
       const range = document.createRange();
       range.selectNodeContents(keyElement);
