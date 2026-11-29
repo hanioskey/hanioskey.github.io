@@ -4,385 +4,359 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071426">
-<title>HANIOS • GET KEY</title>
+<meta name="theme-color" content="#090d14">
+<title>HANIOS — KEY CENTER</title>
 
 <style>
 :root{
   color-scheme:dark;
-  --blue:#42b8ff;
-  --muted:#9bb4ce;
+  --bg:#090d14;
+  --panel:#101722;
+  --panel2:#0c131d;
+  --line:#253344;
+  --blue:#55baff;
+  --text:#e8edf4;
+  --muted:#8999aa;
+  --green:#70d6a2;
 }
 *{box-sizing:border-box}
 body{
   margin:0;
   min-height:100vh;
-  padding:24px 15px;
-  display:grid;
-  place-items:center;
-  color:#f4f9ff;
-  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding:28px 16px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
   background:
-    radial-gradient(ellipse at 10% 5%,#0876bd55,transparent 38%),
-    radial-gradient(ellipse at 90% 90%,#0759a044,transparent 35%),
-    linear-gradient(145deg,#040b16,#081a30 55%,#050e1d);
+    linear-gradient(#ffffff05 1px,transparent 1px),
+    linear-gradient(90deg,#ffffff05 1px,transparent 1px),
+    var(--bg);
+  background-size:32px 32px;
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
 }
-.wrap{width:min(100%,470px)}
+button{font:inherit}
+.wrap{width:100%;max-width:440px}
 .panel{
-  padding:22px;
-  border:1px solid #7dc3ff40;
-  border-radius:27px;
-  background:linear-gradient(145deg,#123052c9,#051324e8);
-  box-shadow:0 24px 80px #0009,inset 0 1px #ffffff18;
-  backdrop-filter:blur(22px);
+  border:1px solid var(--line);
+  background:var(--panel);
+  box-shadow:0 20px 60px #0008;
 }
 .top{
+  padding:17px 19px;
   display:flex;
-  align-items:center;
   justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--line);
 }
 .brand{
   display:flex;
   align-items:center;
-  gap:10px;
+  gap:11px;
+  font-size:17px;
   font-weight:900;
-  letter-spacing:1.5px;
+  letter-spacing:2px;
 }
 .logo{
-  width:42px;
-  height:42px;
-  display:grid;
-  place-items:center;
-  border-radius:13px;
-  background:#258de044;
-  border:1px solid #69c1ff70;
-  color:#bce8ff;
-  font-size:22px;
+  width:34px;height:34px;
+  display:grid;place-items:center;
+  background:#17334b;
+  border:1px solid #315b7a;
+  color:var(--blue);
+  font-size:19px;
 }
-.demo,.pill{
-  font-size:10px;
-  font-weight:850;
+.status{
+  font-size:9px;
+  color:var(--green);
   letter-spacing:1px;
-  padding:7px 10px;
-  border-radius:30px;
+  font-weight:bold;
 }
-.demo{
-  color:#8de8c7;
-  border:1px solid #55e2ae55;
-  background:#1da8771f;
+.status:before{
+  content:"";
+  display:inline-block;
+  width:6px;height:6px;
+  margin-right:6px;
+  border-radius:50%;
+  background:var(--green);
 }
 .hero{
-  text-align:center;
-  padding:29px 5px 23px;
+  padding:27px 20px 23px;
+  border-bottom:1px solid var(--line);
 }
-.eyebrow{
+.tag{
+  color:var(--blue);
   font-size:10px;
-  letter-spacing:2.5px;
-  color:#78caff;
-  font-weight:850;
+  letter-spacing:2px;
+  font-weight:bold;
 }
 h1{
-  font-size:42px;
+  margin:10px 0 7px;
+  font-size:39px;
+  letter-spacing:-1.5px;
   line-height:1;
-  margin:9px 0;
 }
-h1 span{
-  color:var(--blue);
-  text-shadow:0 0 25px #35abff70;
-}
+h1 span{color:var(--blue)}
 .hero p{
   margin:0;
   color:var(--muted);
-  font-size:13px;
+  font-size:12px;
 }
-.card{
-  padding:17px;
-  border:1px solid #6fbfff36;
-  border-radius:20px;
-  background:#07172ab0;
-}
-.head{
+.section{padding:20px}
+.section-head{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:8px;
-  margin-bottom:15px;
+  margin-bottom:14px;
 }
-.head strong{
-  font-size:13px;
-  letter-spacing:.5px;
+.section-head strong{
+  font-size:11px;
+  letter-spacing:1px;
 }
-.pill{
-  color:#8de8c7;
-  background:#2bbe8b20;
-  border:1px solid #49dba744;
+.section-head small{
+  color:var(--muted);
+  font-size:10px;
 }
 .options{
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:9px;
+  border:1px solid var(--line);
 }
 .option{
+  position:relative;
+  padding:15px 5px 12px;
+  color:var(--text);
+  background:var(--panel2);
+  border:0;
+  border-right:1px solid var(--line);
   cursor:pointer;
-  color:#f4f9ff;
-  border:1px solid #75a4cf38;
-  border-radius:15px;
-  padding:13px 4px 10px;
-  background:#112a44b0;
-  font:inherit;
-  transition:.18s;
 }
-.option[aria-pressed=true]{
-  border-color:#45baff;
-  background:linear-gradient(145deg,#1677c660,#0c345bb8);
-  box-shadow:0 0 0 1px #45baff30,0 0 20px #2499ff28;
+.option:last-child{border-right:0}
+.option[aria-pressed="true"]{
+  background:#142a3d;
+  box-shadow:inset 0 -2px var(--blue);
 }
 .days{
   display:block;
-  font-size:21px;
+  font-size:24px;
   font-weight:900;
 }
 .name{
   display:block;
-  margin-top:4px;
-  font-size:10px;
-  color:#9db9d5;
-  font-weight:750;
+  margin-top:5px;
+  font-size:9px;
+  color:var(--muted);
 }
 .check{
   display:block;
-  height:15px;
-  margin-top:8px;
-  color:#73d0ff;
-  font-size:10px;
+  height:12px;
+  margin-top:9px;
+  font-size:9px;
+  color:var(--blue);
+  font-weight:bold;
 }
 .cta{
   width:100%;
-  margin-top:16px;
-  border:0;
-  border-radius:14px;
+  margin-top:14px;
   padding:15px;
-  color:white;
-  cursor:pointer;
-  font-size:13px;
+  border:1px solid #67c5ff;
+  background:var(--blue);
+  color:#06111b;
+  font-size:12px;
   font-weight:900;
-  letter-spacing:1px;
-  background:linear-gradient(100deg,#087fe0,#20b4ff);
-  box-shadow:0 9px 26px #0085ff40;
+  letter-spacing:1.2px;
+  cursor:pointer;
+  transition:.15s;
 }
-.cta:disabled{
-  opacity:.65;
-  cursor:wait;
-}
+.cta:active{transform:scale(.99)}
+.cta:disabled{opacity:.55;cursor:wait}
 .result{
   display:none;
-  margin-top:14px;
+  margin-top:15px;
   padding:14px;
-  border-radius:15px;
-  border:1px solid #55beff45;
-  background:#0c2b48bb;
+  background:#0a1823;
+  border:1px solid #31516a;
 }
 .result.show{display:block}
 .result-label{
-  color:#8db5d7;
-  font-size:10px;
-  font-weight:850;
-  letter-spacing:1px;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:1.2px;
+  font-weight:bold;
 }
 .keyline{
   display:flex;
   align-items:center;
   gap:8px;
-  margin-top:9px;
+  margin-top:12px;
 }
 .key{
+  min-width:0;
   flex:1;
   overflow-wrap:anywhere;
-  color:#c8edff;
+  color:#9cdbff;
   font-size:13px;
-  font-weight:850;
+  font-weight:bold;
 }
 .copy{
-  border:1px solid #5fbeff55;
-  color:#c9edff;
-  background:#2082cf30;
-  border-radius:10px;
-  padding:9px;
-  font-weight:800;
+  padding:9px 10px;
+  border:1px solid #41627b;
+  background:#142b3d;
+  color:#c9eaff;
+  font-size:9px;
+  font-weight:bold;
   cursor:pointer;
 }
 .hint{
-  margin:9px 0 0;
-  color:#8da9c4;
-  font-size:11px;
-  line-height:1.5;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.6;
+  margin:11px 0 0;
 }
 .error{
   display:none;
   margin-top:12px;
   padding:11px;
-  border:1px solid #ff777755;
-  border-radius:12px;
-  background:#ff333315;
-  color:#ffaaaa;
-  font-size:12px;
+  border-left:3px solid #ed6969;
+  background:#301b20;
+  color:#ffb5b5;
+  font-size:11px;
   line-height:1.5;
 }
 .error.show{display:block}
-.info{margin-top:14px}
+.divider{height:1px;background:var(--line)}
+.info{padding:18px 20px}
 .info-title{
-  font-size:12px;
-  font-weight:900;
+  font-size:11px;
+  font-weight:bold;
   letter-spacing:1px;
-  margin-bottom:12px;
+  margin-bottom:15px;
 }
-.info-title span{color:#69c8ff}
+.info-title span{color:var(--blue)}
 .info ul{
   list-style:none;
-  padding:0;
-  margin:0;
-  display:grid;
-  gap:11px;
+  margin:0;padding:0;
 }
 .info li{
   display:flex;
   gap:10px;
-  color:#b6c9dc;
-  font-size:12px;
+  padding:10px 0;
+  border-top:1px solid #ffffff0b;
+  color:#aab8c6;
+  font-size:11px;
   line-height:1.55;
 }
-.dot{
+.info li:first-child{border-top:0}
+.number{
   flex:none;
-  width:6px;
-  height:6px;
-  margin-top:6px;
-  border-radius:50%;
-  background:#49baff;
-  box-shadow:0 0 10px #299fff;
+  color:var(--blue);
+  font-size:10px;
+  font-weight:bold;
 }
 .footer{
-  text-align:center;
-  color:#9bbbd8;
-  font-size:10px;
-  letter-spacing:1px;
-  margin-top:18px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:13px 19px;
+  border-top:1px solid var(--line);
+  color:#718397;
+  font-size:9px;
+  letter-spacing:.7px;
 }
-@media(max-width:370px){
-  .panel{padding:16px}
-  .card{padding:14px}
-  .days{font-size:19px}
+@media(max-width:360px){
+  body{padding:15px 10px}
+  .hero{padding:23px 16px}
+  .section,.info{padding:16px}
+  h1{font-size:35px}
 }
 </style>
 </head>
 
 <body>
 <main class="wrap">
-<section class="panel">
+<div class="panel">
 
 <header class="top">
   <div class="brand">
-    <div class="logo">✦</div>
+    <div class="logo">H</div>
     HANIOS
   </div>
-  <span class="demo">GET KEY FREE TỰ ĐỘNG</span>
+  <div class="status">SYSTEM ONLINE</div>
 </header>
 
 <section class="hero">
-  <div class="eyebrow">CHƠI CRACK THÌ CHỊU KHÓ NHÉ</div>
-  <h1>GET <span>KEY</span></h1>
+  <div class="tag">LICENSE DISTRIBUTION / 2026</div>
+  <h1>GET <span>KEY.</span></h1>
   <p>Vượt Link Để Lấy Key Nha Cu</p>
 </section>
 
-<section class="card">
-
-<div class="head">
-  <strong>CHỌN THỜI HẠN KEY</strong>
-  <span class="pill">✦ Đm Bọn Làm Hack</span>
-</div>
-
-<div class="options" role="group" aria-label="Chọn thời hạn key">
-
-<button class="option" data-duration="1" aria-pressed="true">
-  <span class="days">1D</span>
-  <span class="name">FREE 1 NGÀY</span>
-  <span class="check">✓ ĐÃ CHỌN</span>
-</button>
-
-<button class="option" data-duration="3" aria-pressed="false">
-  <span class="days">3D</span>
-  <span class="name">FREE 3 NGÀY</span>
-  <span class="check"></span>
-</button>
-
-<button class="option" data-duration="7" aria-pressed="false">
-  <span class="days">7D</span>
-  <span class="name">FREE 7 NGÀY</span>
-  <span class="check"></span>
-</button>
-
-</div>
-
-<button class="cta" id="get">NHẬN KEY NGAY</button>
-
-<div class="error" id="error" role="alert"></div>
-
-<div class="result" id="result" aria-live="polite">
-  <div class="result-label">
-    KEY LICENSE • <span id="duration">FREE 1D</span>
+<section class="section">
+  <div class="section-head">
+    <strong>01 / CHỌN THỜI HẠN</strong>
+    <small>FREE ACCESS</small>
   </div>
 
-  <div class="keyline">
-    <span class="key" id="key"></span>
-    <button class="copy" id="copy">SAO CHÉP</button>
+  <div class="options" role="group" aria-label="Chọn thời hạn key">
+    <button class="option" data-duration="1" aria-pressed="true">
+      <span class="days">1D</span>
+      <span class="name">FREE 1 NGÀY</span>
+      <span class="check">✓ SELECTED</span>
+    </button>
+    <button class="option" data-duration="3" aria-pressed="false">
+      <span class="days">3D</span>
+      <span class="name">FREE 3 NGÀY</span>
+      <span class="check"></span>
+    </button>
+    <button class="option" data-duration="7" aria-pressed="false">
+      <span class="days">7D</span>
+      <span class="name">FREE 7 NGÀY</span>
+      <span class="check"></span>
+    </button>
   </div>
 
-  <p class="hint">
-    Key đã được tạo và lưu trên hệ thống HANIOS.
-    Hãy sao chép key và nhập vào menu để kích hoạt.
-  </p>
-</div>
+  <button class="cta" id="get">GENERATE KEY →</button>
 
+  <div class="error" id="error" role="alert"></div>
+
+  <div class="result" id="result" aria-live="polite">
+    <div class="result-label">
+      LICENSE GENERATED / <span id="duration">FREE 1D</span>
+    </div>
+    <div class="keyline">
+      <span class="key" id="key"></span>
+      <button class="copy" id="copy">COPY KEY</button>
+    </div>
+    <p class="hint">
+      Key đã được lưu trên hệ thống HANIOS.
+      Sao chép và nhập key vào menu để kích hoạt.
+    </p>
+  </div>
 </section>
 
-<section class="card info">
-<div class="info-title">
-  <span>ⓘ</span> THÔNG TIN QUAN TRỌNG
-</div>
+<div class="divider"></div>
 
-<ul>
-<li>
-  <i class="dot"></i>
-  <span>Nếu Vượt Link Xong Nhập Key Báo Sai Nhắn Ad Để Lấy</span>
-</li>
-<li>
-  <i class="dot"></i>
-  <span>Thời Gian Key Sẽ Bắt Đầu Tính Khi Bạn Nhập Key Vào Menu</span>
-</li>
-<li>
-  <i class="dot"></i>
-  <span>Key Sẽ Áp Dụng Cho Tất Cả Menu Crack By LeHan.</span>
-</li>
-</ul>
+<section class="info">
+  <div class="info-title"><span>02 /</span> THÔNG TIN QUAN TRỌNG</div>
+  <ul>
+    <li><span class="number">01</span><span>Nếu Vượt Link Xong Nhập Key Báo Sai Nhắn Ad Để Lấy</span></li>
+    <li><span class="number">02</span><span>Thời Gian Key Sẽ Bắt Đầu Tính Khi Bạn Nhập Key Vào Menu</span></li>
+    <li><span class="number">03</span><span>Key Sẽ Áp Dụng Cho Tất Cả Menu Crack By LeHan.</span></li>
+  </ul>
 </section>
 
 <footer class="footer">
-  Bạn Làm Hack? Tôi Cờ Rách.!
+  <span>BẠN LÀM HACK? TÔI CỜ RÁCH.!</span>
+  <span>HANIOS © 2026</span>
 </footer>
 
-</section>
+</div>
 </main>
 
 <script>
 (() => {
-  const API_URL =
-    "https://hanios.onrender.com/api/demo/create";
-
+  const API_URL = "https://hanios.onrender.com/api/demo/create";
   let selected = 1;
 
-  const options = [
-    ...document.querySelectorAll(".option")
-  ];
-
+  const options = [...document.querySelectorAll(".option")];
   const getButton = document.getElementById("get");
   const result = document.getElementById("result");
   const keyElement = document.getElementById("key");
@@ -396,14 +370,9 @@ h1 span{
 
       options.forEach(option => {
         const active = option === button;
-
-        option.setAttribute(
-          "aria-pressed",
-          String(active)
-        );
-
+        option.setAttribute("aria-pressed", String(active));
         option.querySelector(".check").textContent =
-          active ? "✓ ĐÃ CHỌN" : "";
+          active ? "✓ SELECTED" : "";
       });
 
       result.classList.remove("show");
@@ -413,76 +382,56 @@ h1 span{
 
   getButton.addEventListener("click", async () => {
     getButton.disabled = true;
-    getButton.textContent = "ĐANG TẠO KEY...";
+    getButton.textContent = "PROCESSING...";
     result.classList.remove("show");
     errorElement.classList.remove("show");
 
     try {
       const response = await fetch(API_URL, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          days: selected
-        })
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({days:selected})
       });
 
       const data = await response.json();
 
       if (!response.ok || !data.ok || !data.key) {
-        throw new Error(
-          data.message || "Không thể tạo key."
-        );
+        throw new Error(data.message || "Không thể tạo key.");
       }
 
       keyElement.textContent = data.key;
-      durationElement.textContent =
-        "FREE " + selected + "D";
-
-      copyButton.textContent = "SAO CHÉP";
+      durationElement.textContent = "FREE " + selected + "D";
+      copyButton.textContent = "COPY KEY";
       result.classList.add("show");
 
     } catch (error) {
-      errorElement.textContent =
-        error.message ||
+      errorElement.textContent = error.message ||
         "Không kết nối được máy chủ HANIOS. Vui lòng thử lại.";
-
       errorElement.classList.add("show");
-
     } finally {
       getButton.disabled = false;
-      getButton.textContent = "NHẬN KEY NGAY";
+      getButton.textContent = "GENERATE KEY →";
     }
   });
 
   copyButton.addEventListener("click", async () => {
     const value = keyElement.textContent;
-
     if (!value) return;
 
     try {
       await navigator.clipboard.writeText(value);
-
-      copyButton.textContent = "ĐÃ CHÉP";
-
-      setTimeout(() => {
-        copyButton.textContent = "SAO CHÉP";
-      }, 1500);
-
-    } catch (error) {
+      copyButton.textContent = "COPIED ✓";
+      setTimeout(() => copyButton.textContent = "COPY KEY", 1500);
+    } catch {
       const range = document.createRange();
       range.selectNodeContents(keyElement);
-
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-
       copyButton.textContent = "ĐÃ CHỌN";
     }
   });
 })();
 </script>
-
 </body>
 </html>
